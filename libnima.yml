@@ -1,15 +1,15 @@
-# Read by lib-installer. See https://github.com/nimaltd/lib-installer
+# Read by libNIMA. See https://github.com/nimaltd/libNIMA
 #
-# A library made to try the installer on, and a starting point for your own:
+# A library made to try libNIMA on, and a starting point for your own:
 # copy this file to the root of your library's repository, and change what is
 # yours. Only name and its headers or sources are required. The keys this
 # library has no use for are here too, commented out, so every one is in one
 # place.
 #
-# There is no version here. The installer reads it from the @version tag in
+# There is no version here. libNIMA reads it from the @version tag in
 # the first header listed, so the source files are the only place it is written.
 #
-# Written for 4.0.0: every file keeps the path it has here, src/example.h
+# Every file keeps the path it has here, src/example.h
 # lands at lib/example/src/example.h, and every path naming a place in the
 # project starts at the project's folder. What the library writes sits under
 # where it goes, pio.project for the project's platformio.ini and pio.library
@@ -17,8 +17,8 @@
 # their titles, a flag with a note.
 
 name: example                      # the library's name, and its folder in lib/
-description: A period that never blocks, made to try lib-installer on
-repository: https://github.com/nimaltd/lib-installer-example-pio
+description: A period that never blocks, made to try libNIMA on
+repository: https://github.com/nimaltd/libnima-example-pio
 license: Apache-2.0                # the licence's SPDX name
 platform: pio                      # the projects it is for: stm32, zephyr, esp32,
                                    # arduino and pio, one or a list of them
@@ -30,7 +30,7 @@ category: timing                   # sensor, storage, display, communication, wi
 provides: []                       # what it gives other libraries: [rtos] for an RTOS
 
 requires:
-  lib_installer: 4.0.0             # the oldest lib-installer that reads this file
+  libnima: 1.0.0                   # the oldest libNIMA that reads this file
   libraries: []                    # other libraries, installed first when missing,
                                    # into lib/ beside it:
                                    #   - osal >= 1.0.0       no owner means nimaltd
@@ -39,16 +39,15 @@ requires:
                                    #   - source: owner/other@v2.0.0
                                    #     manifest: manifests/other.yml
                                    #                         for a repository with no
-                                   #                         installer.yml of its own
+                                   #                         libnima.yml of its own
   peripherals: []                  # hardware it uses, named to the user, such as:
                                    #   - type: i2c
                                    #     note: 400 kHz
 
-# install:
-#   include_dirs: [src]            # include folders, only when the guess is wrong:
-#                                  # the first is library.json's includeDir
-#   defines:                       # build_flags in platformio.ini, for the whole project
-#     - EXAMPLE_FAST               # NAME, or NAME=value
+# include_dirs: [src]              # include folders, only when the guess is wrong:
+#                                # the first is library.json's includeDir
+# defines:                         # build_flags in platformio.ini, for the whole project
+#   - EXAMPLE_FAST                 # NAME, or NAME=value
 
 headers:                           # .h files; the first is the one to #include
   - src/example.h                  # every file keeps its path: lib/example/src/example.h
@@ -83,14 +82,14 @@ extras:                            # copied as they are, never compiled
 run:                               # steps run once the files are in, each asked first
   - label: make-id                 # the name typed after --run and --no-run
     description: Make this board's own ID, include/example_id.h   # shown with the question
-    script: tools/make_id.py       # Python, run with the installer's own Python: the
+    command: [python, tools/make_id.py] # Python, which has to be on the machine: the
                                    # project's tools/make_id.py, which the extra above
                                    # puts there. {library}/... is one in the library
     args: [include/example_id.h]   # given to the script, in the project's folder;
                                    # include/ is on the include path of src/
     unless: include/example_id.h   # skipped when this file is there already
 
-pio:                               # read by lib-installer only
+pio:                               # read by libNIMA only
   project:                         # written into the project's platformio.ini
     build_flags:                   # flags for every file of the build, in the library's
                                    # block of build_flags, after its defines
