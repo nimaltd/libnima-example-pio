@@ -6,9 +6,6 @@
 # library has no use for are here too, commented out, so every one is in one
 # place.
 #
-# There is no version here. libNIMA reads it from the @version tag in
-# the first header listed, so the source files are the only place it is written.
-#
 # Every file keeps the path it has here, src/example.h
 # lands at lib/example/src/example.h, and every path naming a place in the
 # project starts at the project's folder. What the library writes sits under
@@ -17,6 +14,11 @@
 # their titles, a flag with a note.
 
 name: example                      # the library's name, and its folder in lib/
+version: 1.4.0                     # written here only, in no source file
+version_header: src/example_version.h  # a .h file libNIMA makes from the version, for
+                                   # #if EXAMPLE_VERSION >= EXAMPLE_VERSION_OF(1, 4, 0).
+                                   # Keep a copy in the repository too: the window
+                                   # writes it whenever it saves this file
 description: A period that never blocks, made to try libNIMA on
 repository: https://github.com/nimaltd/libnima-example-pio
 license: Apache-2.0                # the licence's SPDX name
@@ -30,7 +32,7 @@ category: timing                   # sensor, storage, display, communication, wi
 provides: []                       # what it gives other libraries: [rtos] for an RTOS
 
 requires:
-  libnima: 1.0.0                   # the oldest libNIMA that reads this file
+  libnima: 1.5.0                   # the oldest libNIMA that reads this file
   libraries: []                    # other libraries, installed first when missing,
                                    # into lib/ beside it:
                                    #   - osal >= 1.0.0       no owner means nimaltd

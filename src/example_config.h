@@ -1,7 +1,6 @@
 /**
  * @file        example_config.h
  * @brief       Build time configuration for the example library.
- * @version     1.4.0
  *
  * @author      Nima Askari (NimaLTD)
  * @website     https://nimaltd.com

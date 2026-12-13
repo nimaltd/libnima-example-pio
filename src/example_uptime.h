@@ -1,7 +1,6 @@
 /**
  * @file        example_uptime.h
  * @brief       How long the board has been running. The uptime option of the example library.
- * @version     1.4.0
  *
  * @author      Nima Askari (NimaLTD)
  * @website     https://nimaltd.com

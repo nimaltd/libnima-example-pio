@@ -1,7 +1,6 @@
 /**
  * @file        example.h
  * @brief       A small library made to try libNIMA on: a period that never blocks.
- * @version     1.4.0
  *
  * @author      Nima Askari (NimaLTD)
  * @website     https://nimaltd.com
@@ -35,6 +34,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "example_version.h"
 #include "example_config.h"
 
 /*
